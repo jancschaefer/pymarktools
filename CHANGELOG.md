@@ -2,6 +2,8 @@
 
 ## [unreleased]
 
+## [0.4.2] - 2026-12-20
+
 ### Changed
 
 - Updated all Python dependencies (`uv.lock`) and Rust dependencies (`Cargo.lock`) to their latest releases.
@@ -11,6 +13,11 @@
 ### Security
 
 - `pip-audit` and `cargo audit` report no known vulnerabilities.
+- Updated dependencies resolve the open Dependabot alerts for pyo3, rustls, virtualenv, filelock, pytest, setuptools, and Pygments.
+
+### Fixed
+
+- macOS aarch64 wheels now build on the `macos-15` runner, because `macos-14` is no longer supported.
 
 ## [0.4.1] - 2026-08-12
 
