@@ -25,7 +25,7 @@ class DummyLinkChecker(DeadLinkChecker):
         super().__init__(check_external=False)
         self.result = result
 
-    def check_file(self, path: Path) -> list[LinkInfo]:
+    def check_file(self, file_path: Path) -> list[LinkInfo]:
         return self.result
 
 
@@ -36,7 +36,7 @@ class DummyImageChecker(DeadImageChecker):
         super().__init__(check_external=False)
         self.result = result
 
-    def check_file(self, path: Path) -> list[ImageInfo]:
+    def check_file(self, file_path: Path) -> list[ImageInfo]:
         return self.result
 
 

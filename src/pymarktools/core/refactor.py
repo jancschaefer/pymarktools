@@ -32,8 +32,8 @@ class FileReferenceManager:
         """Find all references to ``target_file`` within Markdown files."""
         return [
             FileReference(
-                file_path=Path(reference["file_path"]),
-                line_number=int(reference["line_number"]),
+                file_path=Path(str(reference["file_path"])),
+                line_number=int(str(reference["line_number"])),
                 reference_text=str(reference["reference_text"]),
                 reference_type=str(reference["reference_type"]),
                 target_path=str(reference["target_path"]),
