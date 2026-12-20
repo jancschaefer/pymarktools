@@ -238,13 +238,13 @@ fn discover_files_py(
 
 #[pyfunction(name = "check_url")]
 fn check_url_py(py: Python<'_>, url: &str, timeout: u64) -> PyResult<Py<PyDict>> {
-    let result = py.allow_threads(|| check_core_url(url, timeout));
+    let result = py.detach(|| check_core_url(url, timeout));
     http_result_to_dict(py, result)
 }
 
 #[pyfunction(name = "check_email_domain")]
 fn check_email_domain_py(py: Python<'_>, domain: &str, timeout: u64) -> PyResult<Py<PyDict>> {
-    let result = py.allow_threads(|| check_core_email_domain(domain, timeout));
+    let result = py.detach(|| check_core_email_domain(domain, timeout));
     http_result_to_dict(py, result)
 }
 
@@ -284,7 +284,7 @@ fn find_references_py(
     exclude_pattern: Option<&str>,
 ) -> PyResult<Vec<Py<PyDict>>> {
     let references = py
-        .allow_threads(|| {
+        .detach(|| {
             find_core_references(
                 std::path::Path::new(target_file),
                 std::path::Path::new(base_dir),

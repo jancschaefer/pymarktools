@@ -2,6 +2,16 @@
 
 ## [unreleased]
 
+### Changed
+
+- Updated all Python dependencies (`uv.lock`) and Rust dependencies (`Cargo.lock`) to their latest releases.
+- Upgraded the native extension to PyO3 0.30, reqwest 0.13 (`rustls` feature), and toml 1.x.
+- Tightened typing in the configuration merge and reference facade for the newer `ty` release.
+
+### Security
+
+- `pip-audit` and `cargo audit` report no known vulnerabilities.
+
 ## [0.4.1] - 2026-08-12
 
 ### Fixed

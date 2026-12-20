@@ -6,7 +6,7 @@ This module handles loading configuration from pyproject.toml files.
 import json
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from pymarktools import _native
 
@@ -135,11 +135,11 @@ def merge_check_options(
             ]:
                 merged_options[key] = bool(value)
             else:
-                merged_options[key] = value
+                cast("dict[str, Any]", merged_options)[key] = value
 
     # Apply CLI overrides (highest priority)
     for key, value in cli_overrides.items():
         if value is not None:  # Only override if explicitly set
-            merged_options[key] = value
+            cast("dict[str, Any]", merged_options)[key] = value
 
     return merged_options, paths
